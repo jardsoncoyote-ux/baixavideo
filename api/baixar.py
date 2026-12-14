@@ -9,7 +9,7 @@ class handler(BaseHTTPRequestHandler):
             url = (data.get('url') or '').strip()
             if not url.startswith('http'):
                 return self._json({'erro': 'Cola um link válido.'})
-            with yt_dlp.YoutubeDL({'quiet': True, 'noplaylist': True, 'extractor_args': {'youtube': {'player_client': ['android', 'ios', 'web']}}, 'http_headers': {'User-Agent': 'Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36'}}) as ydl:
+            with yt_dlp.YoutubeDL({'quiet': True, 'noplaylist': True}) as ydl:
                 info = ydl.extract_info(url, download=False)
             por_altura = {}
             for f in info.get('formats', []):
