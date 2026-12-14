@@ -9,7 +9,7 @@ class handler(BaseHTTPRequestHandler):
             url = (data.get('url') or '').strip()
             if not url.startswith('http'):
                 return self._json({'erro': 'Cola um link válido.'})
-            with yt_dlp.YoutubeDL({'quiet': True, 'noplaylist': True}) as ydl:
+            with yt_dlp.YoutubeDL({'quiet': True, 'noplaylist': True, 'extractor_args': {'youtube': {'player_client': ['android', 'ios', 'web']}}, 'http_headers': {'User-Agent': 'Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36'}}) as ydl:
                 info = ydl.extract_info(url, download=False)
             por_altura = {}
             for f in info.get('formats', []):
@@ -23,6 +23,10 @@ class handler(BaseHTTPRequestHandler):
                 mb = f.get('filesize') or f.get('filesize_approx')
                 rotulo = str(h) + 'p' + (' · ' + str(round(mb / 1048576, 1)) + ' MB' if mb else '')
                 fmts.append({'qualidade': rotulo, 'url': f['url']})
+            audios = [f for f in info.get('formats', []) if f.get('url') and f.get('acodec') != 'none' and f.get('vcodec') == 'none']
+            if audios:
+                melhor = max(audios, key=lambda f: f.get('abr') or 0)
+                fmts.append({'qualidade': 'Só o áudio (MP3)', 'url': melhor['url']})
             if not fmts and info.get('url'):
                 fmts = [{'qualidade': 'MP4', 'url': info['url']}]
             self._json({'titulo': info.get('title', 'Vídeo'), 'capa': info.get('thumbnail'), 'formatos': fmts})
