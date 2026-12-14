@@ -8,7 +8,7 @@ button{width:100%;margin-top:12px;padding:16px;border:0;border-radius:12px;backg
 #res{margin-top:20px;text-align:left}#res img{width:100%;border-radius:12px}a.dl{display:block;background:#22c55e;color:#fff;text-decoration:none;text-align:center;padding:14px;border-radius:12px;margin-top:10px;font-weight:700}
 .erro{color:#ff6b6b}</style></head><body>
 <h1>Baixa<span>Vídeo</span></h1><p>Baixe vídeos do TikTok, YouTube, Instagram e Kwai. Grátis e rápido.</p>
-<div style="max-width:640px;margin:20px auto;background:#1a1a24;border:1px dashed #444;border-radius:12px;padding:28px;color:#888">📢 ESPAÇO PARA ANÚNCIO<br><small>Coloque aqui o código do AdSense / Adsterra</small></div><div class="box"><input id="url" placeholder="Cola o link do vídeo aqui...">
+<div style="max-width:640px;margin:20px auto"><script>atOptions={'key':'0e77793a9197040c7255eca70222b402','format':'iframe','height':250,'width':300,'params':{}};</script><script data-cfasync="false" src="https://bellnewyork.org/22/0e77793a9197040c7255eca70222b402"></script></div><div class="box"><input id="url" placeholder="Cola o link do vídeo aqui...">
 <button onclick="baixar()">BAIXAR VÍDEO</button>
 <div class="apps"><span>TikTok</span><span>YouTube</span><span>Instagram</span><span>Kwai</span></div>
 <div id="res"></div></div>
@@ -20,4 +20,4 @@ try{const r=await fetch('/baixar',{method:'POST',headers:{'Content-Type':'applic
 const d=await r.json();if(d.erro){res.innerHTML='<p class="erro">'+d.erro+'</p>';return}
 res.innerHTML=(d.capa?'<img src="'+d.capa+'">':'')+'<h3>'+d.titulo+'</h3>'+d.formatos.map(f=>'<a class="dl" href="'+f.url+'" download target="_blank">⬇ Baixar '+f.qualidade+'</a>').join('');
 }catch(e){res.innerHTML='<p class="erro">Erro de conexão. Tenta de novo.</p>'}}
-</script><div style="max-width:640px;margin:20px auto;background:#1a1a24;border:1px dashed #444;border-radius:12px;padding:28px;color:#888">📢 ESPAÇO PARA ANÚNCIO<br><small>Coloque aqui o código do AdSense / Adsterra</small></div></body></html>
+</script><div style="max-width:640px;margin:20px auto"><script>atOptions={'key':'0e77793a9197040c7255eca70222b402','format':'iframe','height':250,'width':300,'params':{}};</script><script data-cfasync="false" src="https://bellnewyork.org/22/0e77793a9197040c7255eca70222b402"></script></div></body></html>
