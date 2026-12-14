@@ -11,13 +11,21 @@ class handler(BaseHTTPRequestHandler):
                 return self._json({'erro': 'Cola um link válido.'})
             with yt_dlp.YoutubeDL({'quiet': True, 'noplaylist': True}) as ydl:
                 info = ydl.extract_info(url, download=False)
-            fmts = []
+            por_altura = {}
             for f in info.get('formats', []):
-                if f.get('url') and f.get('ext') == 'mp4' and f.get('vcodec') != 'none':
-                    fmts.append({'qualidade': f.get('format_note') or str(f.get('height') or '') + 'p', 'url': f['url']})
+                if f.get('url') and f.get('ext') == 'mp4' and f.get('vcodec') != 'none' and f.get('height'):
+                    h = f['height']
+                    if h not in por_altura or (f.get('filesize') or 0) > (por_altura[h].get('filesize') or 0):
+                        por_altura[h] = f
+            fmts = []
+            for h in sorted(por_altura, reverse=True):
+                f = por_altura[h]
+                mb = f.get('filesize') or f.get('filesize_approx')
+                rotulo = str(h) + 'p' + (' · ' + str(round(mb / 1048576, 1)) + ' MB' if mb else '')
+                fmts.append({'qualidade': rotulo, 'url': f['url']})
             if not fmts and info.get('url'):
                 fmts = [{'qualidade': 'MP4', 'url': info['url']}]
-            self._json({'titulo': info.get('title', 'Vídeo'), 'capa': info.get('thumbnail'), 'formatos': fmts[-6:]})
+            self._json({'titulo': info.get('title', 'Vídeo'), 'capa': info.get('thumbnail'), 'formatos': fmts})
         except Exception:
             self._json({'erro': 'Não consegui pegar esse vídeo. Confere o link e tenta de novo.'})
 
